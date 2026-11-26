@@ -1,0 +1,11 @@
+PORTAFOLIO MATEO - INSTRUCCIONES
+
+1. Extrae TODO el contenido del ZIP en una carpeta.
+2. No muevas ni separes los archivos: la carpeta 'juego' debe quedar junto a index.html.
+3. Abre Portafolio_Mateo/index.html para entrar al portafolio.
+4. Baja a la sección 'Proyectos' para jugar desde el recuadro integrado.
+5. También puedes abrir Portafolio_Mateo/juego/index.html para probar el juego por separado.
+
+Si tu navegador muestra una versión anterior, cierra las pestañas anteriores y abre el index.html de la carpeta recién extraída.
+
+6. Dentro del videojuego, pulsa el botón «← VOLVER AL PORTAFOLIO» que aparece arriba para salir y regresar a la página principal. El botón está disponible también durante la partida, en el menú y en las pantallas de resultado.

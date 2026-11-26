@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hill Climb Racing - BTH Edition</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- HEADER / AUDIO CONTROLS -->
+        <header id="top-bar">
+            <div class="game-heading">
+                <h1 class="game-logo">⚡ HILL CLIMB: DESAFÍO EXTREMO</h1>
+                <a class="back-portfolio" href="../index.html" aria-label="Salir del juego y volver al portafolio">← VOLVER AL PORTAFOLIO</a>
+            </div>
+            <div class="audio-controls">
+                <button id="btn-toggle-sound" class="btn-icon">🔊 Sonido: ON</button>
+                <button id="btn-toggle-music" class="btn-icon">🎵 Música: ON</button>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1: MENÚ PRINCIPAL Y REGISTRO -->
+        <section id="sec-menu" class="screen active">
+            <div class="panel">
+                <h2>🏎️ Registro de Piloto</h2>
+                <p>Ingresa tus datos para registrar tus récord en la Base de Datos local.</p>
+                
+                <form id="form-register">
+                    <div class="form-group">
+                        <label for="username">Nombre de Usuario / Apodo:</label>
+                        <input type="text" id="username" placeholder="Ej: RayoMateo21" required minlength="3" maxlength="15">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico:</label>
+                        <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Registrar Piloto</button>
+                </form>
+
+                <div id="user-info-card" class="hidden">
+                    <p>Bienvenido, <strong id="display-user">--</strong>!</p>
+                    <p>Mejor Puntaje Guardado: <span id="display-highscore">0</span> pts</p>
+                    <button id="btn-start-game" class="btn btn-success btn-large">🚀 INICIAR AVENTURA</button>
+                </div>
+            </div>
+
+            <!-- Tabla de Posiciones (Leaderboard) -->
+            <div class="panel">
+                <h3>🏆 Tabla de Líderes (LocalStorage)</h3>
+                <div class="table-wrapper">
+                    <table id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Piloto</th>
+                                <th>Puntaje</th>
+                                <th>Nivel</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Inyectado dinámicamente con JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: HISTORIA / INTRODUCCIÓN -->
+        <section id="sec-story" class="screen hidden">
+            <div class="story-box">
+                <div class="avatar-box">
+                    <div class="avatar">👨‍🚀</div>
+                    <div class="character-name">Capitán Mateo</div>
+                </div>
+                <div class="dialogue-content">
+                    <h2 id="story-title">Capítulo 1: La Misión Comienza</h2>
+                    <p id="story-text">
+                        Cargando historia...
+                    </p>
+                    <button id="btn-continue-story" class="btn btn-primary btn-large">🎮 Entrar a la Pista</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3, 4 Y 5: PANTALLA DE JUEGO (CANVAS + HUD) -->
+        <section id="sec-level" class="screen hidden">
+            <div id="hud">
+                <div class="hud-item">
+                    <span class="hud-label">NIVEL:</span>
+                    <span id="hud-level-val" class="hud-value">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">DISTANCIA:</span>
+                    <span id="hud-distance-val" class="hud-value">0 m</span> / <span id="hud-target-val">1000m</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">PUNTOS:</span>
+                    <span id="hud-score-val" class="hud-value">0</span>
+                </div>
+                <div class="hud-item hud-fuel">
+                    <span class="hud-label">GASOLINA:</span>
+                    <div class="fuel-bar-container">
+                        <div id="hud-fuel-fill" class="fuel-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIENZO DE JUEGO CANVAS -->
+            <canvas id="gameCanvas" width="900" height="480"></canvas>
+
+            <!-- CONTROLES TÁCTILES / PANTALLA -->
+            <div id="mobile-controls">
+                <button id="btn-brake" class="btn-control brake">⬅️ FRENO / ATRÁS</button>
+                <button id="btn-gas" class="btn-control gas">ACELERAR / ADELANTE ➡️</button>
+            </div>
+            
+            <div class="game-instructions">
+                <span>Controles Teclado: <strong>[FLECHA IZQ / A]</strong> Freno/Inclinación Atrás | <strong>[FLECHA DER / D]</strong> Acelerar/Inclinación Adelante</span>
+            </div>
+        </section>
+
+        <!-- MODAL DE GAME OVER -->
+        <div id="modal-gameover" class="modal hidden">
+            <div class="modal-content danger">
+                <h2>💥 ¡ACCIDENTE EN LA PISTA!</h2>
+                <p id="gameover-reason">Te has quedado sin gasolina o tu vehículo ha volcado.</p>
+                <div class="stats-summary">
+                    <p>Distancia Recorrida: <strong id="go-distance">0</strong> m</p>
+                    <p>Monedas Recogidas: <strong id="go-score">0</strong> pts</p>
+                </div>
+                <div class="modal-actions">
+                    <button id="btn-retry-level" class="btn btn-warning">🔄 Reintentar Nivel</button>
+                    <button id="btn-menu-from-go" class="btn btn-secondary">🏠 Menú Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DE VICTORIA / NIVEL COMPLETADO -->
+        <div id="modal-victory" class="modal hidden">
+            <div class="modal-content success">
+                <h2>🎉 ¡NIVEL COMPLETADO!</h2>
+                <p id="victory-text">¡Has superado el terreno con maestría!</p>
+                <div class="stats-summary">
+                    <p>Puntaje en este nivel: <strong id="vic-score">0</strong> pts</p>
+                    <p>Puntaje Total Acumulado: <strong id="vic-total-score">0</strong> pts</p>
+                </div>
+                <div class="modal-actions">
+                    <button id="btn-next-level" class="btn btn-success btn-large">⏩ Siguiente Capítulo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
